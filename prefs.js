@@ -233,13 +233,42 @@ export default class JustSearchPreferences extends ExtensionPreferences {
 
         const pathsRow = new Adw.ActionRow({
             title: _('Additional search folders'),
-            subtitle: _('Comma-separated. Empty uses Home, Desktop, Documents, Downloads, Music, Pictures and Videos.'),
+            subtitle: _('Comma-separated. Empty uses Home and standard user folders (XDG).'),
         });
         const pathsEntry = new Gtk.Entry({
             text: settings.get_strv('search-paths').join(', '),
             hexpand: true,
             valign: Gtk.Align.CENTER,
             placeholder_text: _('/home/user/Projects, /srv/notes'),
+        });
+        const browseBtn = new Gtk.Button({
+            icon_name: 'folder-open-symbolic',
+            valign: Gtk.Align.CENTER,
+            tooltip_text: _('Add folder…'),
+        });
+        browseBtn.connect('clicked', () => {
+            const root = browseBtn.get_root();
+            if (Gtk.FileDialog) {
+                const dialog = new Gtk.FileDialog({
+                    title: _('Select Search Folder'),
+                });
+                dialog.select_folder(root instanceof Gtk.Window ? root : null, null, (source, res) => {
+                    try {
+                        const folder = source.select_folder_finish(res);
+                        const path = folder?.get_path();
+                        if (path) {
+                            const list = settings.get_strv('search-paths');
+                            if (!list.includes(path)) {
+                                list.push(path);
+                                settings.set_strv('search-paths', list);
+                                pathsEntry.set_text(list.join(', '));
+                            }
+                        }
+                    } catch (e) {
+                        // User cancelled
+                    }
+                });
+            }
         });
         let pathsTimeoutId = 0;
         const savePaths = () => {
@@ -269,6 +298,7 @@ export default class JustSearchPreferences extends ExtensionPreferences {
         });
         pathsEntry.connect('destroy', cancelPathsSave);
         pathsRow.add_suffix(pathsEntry);
+        pathsRow.add_suffix(browseBtn);
         group.add(pathsRow);
     }
 

@@ -22,7 +22,29 @@ const EXCLUDED_DIRS = new Set([
 ]);
 const EXCLUDED_DIR_LIST = [...EXCLUDED_DIRS];
 
-const DEFAULT_FOLDERS = ['Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos'];
+const USER_DIRS = [
+    GLib.UserDirectory.DIRECTORY_DESKTOP,
+    GLib.UserDirectory.DIRECTORY_DOCUMENTS,
+    GLib.UserDirectory.DIRECTORY_DOWNLOAD,
+    GLib.UserDirectory.DIRECTORY_MUSIC,
+    GLib.UserDirectory.DIRECTORY_PICTURES,
+    GLib.UserDirectory.DIRECTORY_VIDEOS,
+];
+
+function getDefaultSearchRoots(maxDepth) {
+    const home = GLib.get_home_dir();
+    const paths = new Set();
+    const roots = [{path: home, maxDepth: 0}];
+
+    for (const dirType of USER_DIRS) {
+        const dir = GLib.get_user_special_dir(dirType);
+        if (dir && !paths.has(dir)) {
+            paths.add(dir);
+            roots.push({path: dir, maxDepth});
+        }
+    }
+    return roots;
+}
 
 export default class SearchService {
     constructor(settings, evaluate, webEngines, openPreferences) {
@@ -303,21 +325,9 @@ export default class SearchService {
             .filter(Boolean);
 
         const maxDepth = this._settings.get_int('file-search-depth');
-        let roots;
-        if (configured.length > 0) {
-            roots = configured.map(path => ({path, maxDepth}));
-        } else {
-            const home = GLib.get_home_dir();
-            // Home root is shallow: direct files only. Standard folders get
-            // the full depth so the scan does not walk all of $HOME.
-            roots = [
-                {path: home, maxDepth: 0},
-                ...DEFAULT_FOLDERS.map(name => ({
-                    path: GLib.build_filenamev([home, name]),
-                    maxDepth,
-                })),
-            ];
-        }
+        const roots = configured.length > 0
+            ? configured.map(path => ({path, maxDepth}))
+            : getDefaultSearchRoots(maxDepth);
 
         const seenDirs = new Set();
         const queue = roots
@@ -484,12 +494,12 @@ export default class SearchService {
             return [];
 
         const terms = [
-            'just search settings',
+            _('Just Search Settings').toLowerCase(),
+            _('Settings').toLowerCase(),
+            _('Preferences').toLowerCase(),
+            'just search',
             'settings',
-            'preferences',
             'prefs',
-            'pengaturan',
-            'preferensi',
         ];
 
         if (query.length < 2 || !terms.some(term => term.includes(query)))
@@ -523,8 +533,14 @@ export default class SearchService {
     _score(haystack, primary, query) {
         if (primary.startsWith(query))
             return 100;
+
+        // Higher weight if matching start of any word (e.g. "term" in "GNOME Terminal")
+        const words = primary.split(/\s+/);
+        if (words.some(word => word.startsWith(query)))
+            return 90;
+
         if (primary.includes(query))
-            return 80;
+            return 70;
         if (haystack.includes(query))
             return 40;
 

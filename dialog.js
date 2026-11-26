@@ -106,14 +106,14 @@ export default class JustSearchDialog {
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
         });
-        const scroll = new St.ScrollView({
+        this._scroll = new St.ScrollView({
             style_class: 'just-search-scroll',
             hscrollbar_policy: St.PolicyType.NEVER,
             vscrollbar_policy: St.PolicyType.AUTOMATIC,
             x_expand: true,
             child: this._resultsList,
         });
-        this._panel.add_child(scroll);
+        this._panel.add_child(this._scroll);
 
         const footer = new St.BoxLayout({style_class: 'just-search-footer'});
         footer.add_child(new St.Label({
@@ -446,12 +446,30 @@ export default class JustSearchDialog {
     }
 
     _updateSelection() {
+        let activeRow = null;
         this._rows.forEach((row, index) => {
-            if (index === this._selected)
+            if (index === this._selected) {
                 row.add_style_class_name('selected');
-            else
+                activeRow = row;
+            } else {
                 row.remove_style_class_name('selected');
+            }
         });
+        if (activeRow && this._scroll) {
+            const adjustment = this._scroll.get_vscroll_bar()?.get_adjustment();
+            if (adjustment) {
+                const [, y] = activeRow.get_transformed_position();
+                const [, scrollY] = this._scroll.get_transformed_position();
+                const rowTop = y - scrollY + adjustment.value;
+                const rowBottom = rowTop + activeRow.get_height();
+                const viewHeight = this._scroll.get_height();
+
+                if (rowTop < adjustment.value)
+                    adjustment.value = rowTop;
+                else if (rowBottom > adjustment.value + viewHeight)
+                    adjustment.value = rowBottom - viewHeight;
+            }
+        }
     }
 
     _moveSelection(delta) {

@@ -1,0 +1,280 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Just Search package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Just Search\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 18:22+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dialog.js:95
+msgid "Search apps, files, web, math…"
+msgstr ""
+
+#: dialog.js:120
+msgid "↑↓ navigate   ↵ open   ctrl+1…9 quick   esc close"
+msgstr ""
+
+#: dialog.js:337 search.js:498
+msgid "Settings"
+msgstr ""
+
+#: dialog.js:338 prefs.js:187
+msgid "Applications"
+msgstr ""
+
+#: dialog.js:339 prefs.js:189
+msgid "Files"
+msgstr ""
+
+#: dialog.js:340 prefs.js:191
+msgid "Calculator"
+msgstr ""
+
+#: dialog.js:341
+msgid "Web"
+msgstr ""
+
+#: dialog.js:370
+msgid "No results"
+msgstr ""
+
+#: dialog.js:370
+msgid "Type to search…"
+msgstr ""
+
+#: search.js:306
+msgid "Application"
+msgstr ""
+
+#: search.js:478
+msgid "Result · click to copy"
+msgstr ""
+
+#: search.js:484
+msgid "Copied to clipboard"
+msgstr ""
+
+#: search.js:497 search.js:509
+msgid "Just Search Settings"
+msgstr ""
+
+#: search.js:499
+msgid "Preferences"
+msgstr ""
+
+#: search.js:510
+msgid "Open extension preferences"
+msgstr ""
+
+#: search.js:526
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr ""
+
+#: prefs.js:39
+msgid "General"
+msgstr ""
+
+#: prefs.js:40
+msgid "How the search dialog is opened."
+msgstr ""
+
+#: prefs.js:45
+msgid "Click “Change”, then press your key combination"
+msgstr ""
+
+#: prefs.js:48
+msgid "Open shortcut"
+msgstr ""
+
+#: prefs.js:56 prefs.js:74
+msgid "Change…"
+msgstr ""
+
+#: prefs.js:83
+#, javascript-format
+msgid "Saved: %s"
+msgstr ""
+
+#: prefs.js:100
+msgid "Now press the main key…"
+msgstr ""
+
+#: prefs.js:106
+msgid "Use at least one modifier: Ctrl, Alt or Super."
+msgstr ""
+
+#: prefs.js:115
+msgid "That combination is not valid. Try again."
+msgstr ""
+
+#: prefs.js:121
+msgid "Press keys…"
+msgstr ""
+
+#: prefs.js:123
+msgid "Press Ctrl, Alt or Super, then the key…"
+msgstr ""
+
+#: prefs.js:133
+msgid "Or type an accelerator"
+msgstr ""
+
+#: prefs.js:134
+msgid "Example: &lt;Ctrl&gt;&lt;Alt&gt;s"
+msgstr ""
+
+#: prefs.js:142
+msgid "Apply"
+msgstr ""
+
+#: prefs.js:151
+msgid "Invalid accelerator. Use a form like &lt;Ctrl&gt;&lt;Alt&gt;s."
+msgstr ""
+
+#: prefs.js:158
+msgid "Appearance"
+msgstr ""
+
+#: prefs.js:159
+msgid "Follow the Shell theme, or force light or dark"
+msgstr ""
+
+#: prefs.js:175
+msgid "No overview at start-up"
+msgstr ""
+
+#: prefs.js:176
+msgid "Hide the Activities overview after login"
+msgstr ""
+
+#: prefs.js:181
+msgid "Result sources"
+msgstr ""
+
+#: prefs.js:182
+msgid "Choose what the search looks for."
+msgstr ""
+
+#: prefs.js:187
+msgid "Search installed applications"
+msgstr ""
+
+#: prefs.js:189
+msgid "Search files in your folders"
+msgstr ""
+
+#: prefs.js:191
+msgid "Evaluate arithmetic expressions"
+msgstr ""
+
+#: prefs.js:193
+msgid "Web search"
+msgstr ""
+
+#: prefs.js:193
+msgid "Search the internet with your browser"
+msgstr ""
+
+#: prefs.js:195
+msgid "Settings result"
+msgstr ""
+
+#: prefs.js:195
+msgid "Offer a result that opens these preferences"
+msgstr ""
+
+#: prefs.js:197
+msgid "Empty-query suggestions"
+msgstr ""
+
+#: prefs.js:198
+msgid "Show most-used apps and recent files when the query is empty"
+msgstr ""
+
+#: prefs.js:203
+msgid "Search behaviour"
+msgstr ""
+
+#: prefs.js:208
+msgid "Maximum results"
+msgstr ""
+
+#: prefs.js:208
+msgid "Per result source"
+msgstr ""
+
+#: prefs.js:210
+msgid "Typing delay"
+msgstr ""
+
+#: prefs.js:211
+msgid "Milliseconds to wait before refreshing results"
+msgstr ""
+
+#: prefs.js:213
+msgid "File search depth"
+msgstr ""
+
+#: prefs.js:214
+msgid "Folder levels below each search root"
+msgstr ""
+
+#: prefs.js:217
+msgid "Web search engine"
+msgstr ""
+
+#: prefs.js:218
+msgid "Used by the web search result"
+msgstr ""
+
+#: prefs.js:235
+msgid "Additional search folders"
+msgstr ""
+
+#: prefs.js:236
+msgid "Comma-separated. Empty uses Home and standard user folders (XDG)."
+msgstr ""
+
+#: prefs.js:242
+msgid "/home/user/Projects, /srv/notes"
+msgstr ""
+
+#: prefs.js:247
+msgid "Add folder…"
+msgstr ""
+
+#: prefs.js:253
+msgid "Select Search Folder"
+msgstr ""
+
+#: prefs.js:307
+msgid "About"
+msgstr ""
+
+#: prefs.js:312
+msgid "Author"
+msgstr ""
+
+#: prefs.js:317
+msgid "GitHub repository"
+msgstr ""
+
+#: prefs.js:322 prefs.js:333
+msgid "Open"
+msgstr ""
+
+#: prefs.js:328
+msgid "Support on Trakteer"
+msgstr ""

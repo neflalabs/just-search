@@ -1,0 +1,290 @@
+# Indonesian translation for Just Search GNOME Shell Extension.
+# Copyright (C) 2026 Nefla
+# This file is distributed under the same license as the Just Search package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Just Search\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 18:22+0900\n"
+"PO-Revision-Date: 2026-11-26 18:30+0900\n"
+"Last-Translator: Nefla <nefla@npx.my.id>\n"
+"Language-Team: Indonesian <id@li.org>\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dialog.js:95
+msgid "Search apps, files, web, math…"
+msgstr "Cari aplikasi, berkas, web, matematika…"
+
+#: dialog.js:120
+msgid "↑↓ navigate   ↵ open   ctrl+1…9 quick   esc close"
+msgstr "↑↓ navigasi   ↵ buka   ctrl+1…9 pintasan   esc tutup"
+
+#: dialog.js:337 search.js:498
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: dialog.js:338 prefs.js:187
+msgid "Applications"
+msgstr "Aplikasi"
+
+#: dialog.js:339 prefs.js:189
+msgid "Files"
+msgstr "Berkas"
+
+#: dialog.js:340 prefs.js:191
+msgid "Calculator"
+msgstr "Kalkulator"
+
+#: dialog.js:341
+msgid "Web"
+msgstr "Web"
+
+#: dialog.js:370
+msgid "No results"
+msgstr "Tidak ada hasil"
+
+#: dialog.js:370
+msgid "Type to search…"
+msgstr "Ketik untuk mencari…"
+
+#: search.js:306
+msgid "Application"
+msgstr "Aplikasi"
+
+#: search.js:478
+msgid "Result · click to copy"
+msgstr "Hasil · klik untuk menyalin"
+
+#: search.js:484
+msgid "Copied to clipboard"
+msgstr "Disalin ke papan klip"
+
+#: search.js:497 search.js:509
+msgid "Just Search Settings"
+msgstr "Pengaturan Just Search"
+
+#: search.js:499
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: search.js:510
+msgid "Open extension preferences"
+msgstr "Buka preferensi ekstensi"
+
+#: search.js:526
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "Cari di web untuk “%s”"
+
+#: prefs.js:39
+msgid "General"
+msgstr "Umum"
+
+#: prefs.js:40
+msgid "How the search dialog is opened."
+msgstr "Cara dialog pencarian dibuka."
+
+#: prefs.js:45
+msgid "Click “Change”, then press your key combination"
+msgstr "Klik “Ubah”, lalu tekan kombinasi tombol Anda"
+
+#: prefs.js:48
+msgid "Open shortcut"
+msgstr "Pintasan buka"
+
+#: prefs.js:56 prefs.js:74
+msgid "Change…"
+msgstr "Ubah…"
+
+#: prefs.js:83
+#, javascript-format
+msgid "Saved: %s"
+msgstr "Tersimpan: %s"
+
+#: prefs.js:100
+msgid "Now press the main key…"
+msgstr "Sekarang tekan tombol utama…"
+
+#: prefs.js:106
+msgid "Use at least one modifier: Ctrl, Alt or Super."
+msgstr "Gunakan minimal satu tombol modifikasi: Ctrl, Alt atau Super."
+
+#: prefs.js:115
+msgid "That combination is not valid. Try again."
+msgstr "Kombinasi tersebut tidak valid. Coba lagi."
+
+#: prefs.js:121
+msgid "Press keys…"
+msgstr "Tekan tombol…"
+
+#: prefs.js:123
+msgid "Press Ctrl, Alt or Super, then the key…"
+msgstr "Tekan Ctrl, Alt atau Super, lalu tombol utama…"
+
+#: prefs.js:133
+msgid "Or type an accelerator"
+msgstr "Atau ketik akselerator"
+
+#: prefs.js:134
+msgid "Example: &lt;Ctrl&gt;&lt;Alt&gt;s"
+msgstr "Contoh: &lt;Ctrl&gt;&lt;Alt&gt;s"
+
+#: prefs.js:142
+msgid "Apply"
+msgstr "Terapkan"
+
+#: prefs.js:151
+msgid "Invalid accelerator. Use a form like &lt;Ctrl&gt;&lt;Alt&gt;s."
+msgstr "Akselerator tidak valid. Gunakan format seperti &lt;Ctrl&gt;&lt;Alt&gt;s."
+
+#: prefs.js:158
+msgid "Appearance"
+msgstr "Tampilan"
+
+#: prefs.js:159
+msgid "Follow the Shell theme, or force light or dark"
+msgstr "Ikuti tema Shell, atau paksa terang atau gelap"
+
+#: prefs.js:162
+msgid "Auto"
+msgstr "Otomatis"
+
+#: prefs.js:162
+msgid "Light"
+msgstr "Terang"
+
+#: prefs.js:162
+msgid "Dark"
+msgstr "Gelap"
+
+#: prefs.js:175
+msgid "No overview at start-up"
+msgstr "Tanpa ikhtisar saat mulai"
+
+#: prefs.js:176
+msgid "Hide the Activities overview after login"
+msgstr "Sembunyikan ikhtisar Aktivitas setelah masuk"
+
+#: prefs.js:181
+msgid "Result sources"
+msgstr "Sumber hasil"
+
+#: prefs.js:182
+msgid "Choose what the search looks for."
+msgstr "Pilih apa yang dicari."
+
+#: prefs.js:187
+msgid "Search installed applications"
+msgstr "Cari aplikasi terpasang"
+
+#: prefs.js:189
+msgid "Search files in your folders"
+msgstr "Cari berkas di dalam folder Anda"
+
+#: prefs.js:191
+msgid "Evaluate arithmetic expressions"
+msgstr "Evaluasi operasi aritmetika"
+
+#: prefs.js:193
+msgid "Web search"
+msgstr "Pencarian web"
+
+#: prefs.js:193
+msgid "Search the internet with your browser"
+msgstr "Cari di internet menggunakan peramban Anda"
+
+#: prefs.js:195
+msgid "Settings result"
+msgstr "Hasil pengaturan"
+
+#: prefs.js:195
+msgid "Offer a result that opens these preferences"
+msgstr "Tampilkan hasil untuk membuka preferensi ini"
+
+#: prefs.js:197
+msgid "Empty-query suggestions"
+msgstr "Saran saat kueri kosong"
+
+#: prefs.js:198
+msgid "Show most-used apps and recent files when the query is empty"
+msgstr "Tampilkan aplikasi sering digunakan dan berkas terkini saat kueri kosong"
+
+#: prefs.js:203
+msgid "Search behaviour"
+msgstr "Perilaku pencarian"
+
+#: prefs.js:208
+msgid "Maximum results"
+msgstr "Jumlah hasil maksimal"
+
+#: prefs.js:208
+msgid "Per result source"
+msgstr "Per sumber hasil"
+
+#: prefs.js:210
+msgid "Typing delay"
+msgstr "Jeda pengetikan"
+
+#: prefs.js:211
+msgid "Milliseconds to wait before refreshing results"
+msgstr "Milidetik untuk menunggu sebelum memperbarui hasil"
+
+#: prefs.js:213
+msgid "File search depth"
+msgstr "Kedalaman pencarian berkas"
+
+#: prefs.js:214
+msgid "Folder levels below each search root"
+msgstr "Tingkat subfolder di bawah setiap folder pencarian"
+
+#: prefs.js:217
+msgid "Web search engine"
+msgstr "Mesin pencari web"
+
+#: prefs.js:218
+msgid "Used by the web search result"
+msgstr "Digunakan oleh hasil pencarian web"
+
+#: prefs.js:235
+msgid "Additional search folders"
+msgstr "Folder pencarian tambahan"
+
+#: prefs.js:236
+msgid "Comma-separated. Empty uses Home and standard user folders (XDG)."
+msgstr "Dipisahkan koma. Kosong berarti memakai Home dan folder standar (XDG)."
+
+#: prefs.js:242
+msgid "/home/user/Projects, /srv/notes"
+msgstr "/home/user/Proyek, /srv/catatan"
+
+#: prefs.js:247
+msgid "Add folder…"
+msgstr "Tambah folder…"
+
+#: prefs.js:253
+msgid "Select Search Folder"
+msgstr "Pilih Folder Pencarian"
+
+#: prefs.js:307
+msgid "About"
+msgstr "Tentang"
+
+#: prefs.js:312
+msgid "Author"
+msgstr "Pembuat"
+
+#: prefs.js:317
+msgid "GitHub repository"
+msgstr "Repositori GitHub"
+
+#: prefs.js:322 prefs.js:333
+msgid "Open"
+msgstr "Buka"
+
+#: prefs.js:328
+msgid "Support on Trakteer"
+msgstr "Dukung di Trakteer"
