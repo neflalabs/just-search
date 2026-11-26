@@ -42,6 +42,7 @@ export default class JustSearchExtension extends Extension {
         this._noOverviewChangedId = 0;
     }
 
+    // Based on fthx/no-overview (GPL-3.0).
     _syncNoOverview() {
         if (this._settings.get_boolean('no-overview-at-startup')) {
             if (!this._noOverviewId) {
@@ -73,7 +74,7 @@ export default class JustSearchExtension extends Extension {
             this._settings,
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
-            () => this._dialog?.toggle()
+            () => this._dialog.toggle()
         );
 
         this._noOverviewChangedId = this._settings.connect(
@@ -88,7 +89,7 @@ export default class JustSearchExtension extends Extension {
             this._noOverviewChangedId = 0;
         }
         this._disconnectNoOverview();
-        this._dialog?.destroy();
+        this._dialog.destroy();
         this._dialog = null;
         this._settings = null;
     }
@@ -133,13 +134,13 @@ class JustSearchDialog {
             this._cancelSearch();
         });
 
+        this._shellSettings = St.Settings.get();
         this._buildUi();
         this._installOutsideClick();
         this._applyTheme();
 
         this._themeChangedId = this._settings.connect('changed::theme', () =>
             this._applyTheme());
-        this._shellSettings = St.Settings.get();
         this._shellThemeId = this._shellSettings.connect('notify::color-scheme', () => {
             if (this._settings.get_string('theme') === 'auto')
                 this._applyTheme();
@@ -157,7 +158,7 @@ class JustSearchDialog {
         const preference = this._settings.get_string('theme');
         // DEFAULT (0) is the standard light theme; only explicit PREFER_DARK is dark.
         const shellLight =
-            St.Settings.get().colorScheme !== St.SystemColorScheme.PREFER_DARK;
+            this._shellSettings.colorScheme !== St.SystemColorScheme.PREFER_DARK;
         const theme = preference === 'auto'
             ? (shellLight ? 'light' : 'dark')
             : preference;
