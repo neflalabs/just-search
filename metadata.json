@@ -1,0 +1,22 @@
+{
+  "name": "Just Search",
+  "description": "Search applications, files, calculations and the web. Calculator results can be copied to the clipboard.",
+  "url": "https://github.com/neflalabs/just-search",
+  "uuid": "just-search@npx.my.id",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.just-search",
+  "gettext-domain": "just-search@npx.my.id",
+  "donations": {
+    "custom": [
+      "https://trakteer.id/neflalabs"
+    ]
+  }
+}

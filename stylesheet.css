@@ -1,0 +1,155 @@
+/* Just Search — theme-aware minimal stylesheet */
+
+.just-search-dialog {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Layout (shared) */
+.just-search-panel {
+    width: 560px;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.just-search-searchbox {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    spacing: 10px;
+}
+
+.just-search-search-icon {
+    icon-size: 18px;
+}
+
+.just-search-entry {
+    background-color: transparent;
+    border: none;
+    font-size: 15pt;
+    padding: 0;
+}
+
+.just-search-entry:focus,
+.just-search-entry .entry {
+    background-color: transparent;
+    border: none;
+}
+
+.just-search-scroll {
+    max-height: 360px;
+    min-height: 48px;
+}
+
+.just-search-scroll StScrollBar {
+    padding: 0;
+}
+
+.just-search-scroll StScrollBar StBin#trough {
+    background-color: transparent;
+    border-radius: 8px;
+}
+
+.just-search-scroll StScrollBar StButton#vhandle {
+    border-radius: 8px;
+}
+
+.just-search-results {
+    padding: 4px 0 2px;
+    spacing: 0;
+}
+
+.just-search-section {
+    font-size: 9pt;
+    padding: 7px 8px 2px;
+}
+
+.just-search-row {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 8px;
+    spacing: 10px;
+}
+
+.just-search-row-icon {
+    icon-size: 20px;
+}
+
+.just-search-row-text {
+    spacing: 1px;
+}
+
+.just-search-row-title {
+    font-size: 10.5pt;
+}
+
+.just-search-row-subtitle {
+    font-size: 9pt;
+}
+
+.just-search-empty {
+    font-size: 10.5pt;
+    padding: 20px 8px;
+}
+
+.just-search-footer {
+    border-top-width: 1px;
+    border-top-style: solid;
+    padding: 7px 8px 1px;
+    spacing: 14px;
+}
+
+.just-search-hint {
+    font-size: 8.5pt;
+}
+
+/* Dark theme */
+.just-search-panel.theme-dark {
+    background-color: rgba(22, 22, 25, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f2f2f4;
+    box-shadow: 0 8px 28px 0 rgba(0, 0, 0, 0.45);
+}
+
+.theme-dark .just-search-searchbox { background-color: rgba(255, 255, 255, 0.04); }
+.theme-dark .just-search-search-icon { color: #8ab4f8; }
+.theme-dark .just-search-entry { color: #ffffff; caret-color: #8ab4f8; }
+.theme-dark .just-search-entry StLabel.hint-text { color: #8a8a92; }
+.theme-dark .just-search-scroll StScrollBar StButton#vhandle {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.theme-dark .just-search-section { color: #7a7a82; }
+.theme-dark .just-search-row.selected { background-color: rgba(255, 255, 255, 0.08); }
+.theme-dark .just-search-row-icon { color: #c8c8ce; }
+.theme-dark .just-search-row-title { color: #f2f2f4; }
+.theme-dark .just-search-row-subtitle { color: #8a8a92; }
+.theme-dark .just-search-empty { color: #7a7a82; }
+.theme-dark .just-search-footer { border-top-color: rgba(255, 255, 255, 0.05); }
+.theme-dark .just-search-hint { color: #66666e; }
+
+/* Light theme */
+.just-search-panel.theme-light {
+    background-color: rgba(250, 250, 252, 0.97);
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    color: #202024;
+    box-shadow: 0 8px 28px 0 rgba(0, 0, 0, 0.18);
+}
+
+.theme-light .just-search-searchbox { background-color: rgba(0, 0, 0, 0.04); }
+.theme-light .just-search-search-icon { color: #1a73e8; }
+.theme-light .just-search-entry { color: #1c1c1e; caret-color: #1a73e8; }
+.theme-light .just-search-entry StLabel.hint-text { color: #63636b; }
+.theme-light .just-search-scroll StScrollBar StButton#vhandle {
+    background-color: rgba(0, 0, 0, 0.20);
+}
+.theme-light .just-search-section { color: #8a8a90; }
+.theme-light .just-search-row.selected { background-color: rgba(0, 0, 0, 0.07); }
+.theme-light .just-search-row-icon { color: #4a4a50; }
+.theme-light .just-search-row-title { color: #202024; }
+.theme-light .just-search-row-subtitle { color: #6e6e76; }
+.theme-light .just-search-empty { color: #5f5f66; }
+.theme-light .just-search-footer { border-top-color: rgba(0, 0, 0, 0.07); }
+.theme-light .just-search-hint { color: #8a8a90; }

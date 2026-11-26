@@ -1,0 +1,15 @@
+# Generated GSettings schemas
+**/gschemas.compiled
+
+# Packed extension bundles
+*.shell-extension.zip
+*.zip
+
+# Node.js test tooling
+node_modules/
+
+# Editor/OS junk
+.DS_Store
+*.swp
+.idea/
+.vscode/

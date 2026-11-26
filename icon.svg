@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Just Search GNOME Extension Icon</title>
+  <desc id="desc">Minimalist monochrome icon combining a magnifying glass and the letter J for the Just Search GNOME extension.</desc>
+
+  <!-- White symbol on a solid black 1:1 background. -->
+  <rect width="128" height="128" fill="#000000"/>
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Magnifier lens -->
+    <circle cx="69" cy="40" r="25" />
+
+    <!-- Magnifier handle at the lower right (45 degrees) -->
+    <line x1="86.7" y1="57.7" x2="101" y2="72" />
+
+    <!-- Lower stem forming the letter J -->
+    <path d="M 69 65 L 69 89 A 20 20 0 0 1 29 89 L 29 84" />
+  </g>
+</svg>

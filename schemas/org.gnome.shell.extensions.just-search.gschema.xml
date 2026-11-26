@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="just-search@npx.my.id">
+  <schema id="org.gnome.shell.extensions.just-search"
+          path="/org/gnome/shell/extensions/just-search/">
+
+    <key name="shortcut" type="as">
+      <default>['&lt;Super&gt;f']</default>
+      <summary>Open shortcut</summary>
+      <description>Keyboard shortcut used to open the search dialog.</description>
+    </key>
+
+    <key name="theme" type="s">
+      <default>'auto'</default>
+      <choices>
+        <choice value='auto'/>
+        <choice value='light'/>
+        <choice value='dark'/>
+      </choices>
+      <summary>Dialog theme</summary>
+      <description>Follow the Shell theme, or force a light or dark dialog.</description>
+    </key>
+
+    <key name="web-engine" type="s">
+      <default>'duckduckgo'</default>
+      <summary>Web search engine</summary>
+      <description>Search engine used for web searches.</description>
+    </key>
+
+    <key name="max-results" type="i">
+      <default>8</default>
+      <range min="3" max="20"/>
+      <summary>Maximum results</summary>
+      <description>Maximum number of results shown per category.</description>
+    </key>
+
+    <key name="enable-apps" type="b">
+      <default>true</default>
+      <summary>Search applications</summary>
+      <description>Whether installed applications are included in search results.</description>
+    </key>
+
+    <key name="enable-files" type="b">
+      <default>true</default>
+      <summary>Search files</summary>
+      <description>Whether files are included in search results.</description>
+    </key>
+
+    <key name="enable-calculator" type="b">
+      <default>true</default>
+      <summary>Enable calculator</summary>
+      <description>Whether arithmetic expressions are evaluated.</description>
+    </key>
+
+    <key name="enable-web" type="b">
+      <default>true</default>
+      <summary>Enable web search</summary>
+      <description>Whether a web search result is shown.</description>
+    </key>
+
+    <key name="search-paths" type="as">
+      <default>[]</default>
+      <summary>Search paths</summary>
+      <description>Extra folders to search for files. Empty means the default user folders.</description>
+    </key>
+
+    <key name="enable-settings" type="b">
+      <default>true</default>
+      <summary>Show settings result</summary>
+      <description>Whether typing settings-related words offers to open Just Search preferences.</description>
+    </key>
+
+    <key name="show-suggestions" type="b">
+      <default>true</default>
+      <summary>Show empty-query suggestions</summary>
+      <description>Whether the empty dialog shows most-used applications and recent files.</description>
+    </key>
+
+    <key name="search-delay" type="i">
+      <default>90</default>
+      <range min="0" max="500"/>
+      <summary>Typing delay</summary>
+      <description>Milliseconds to wait after typing before refreshing results.</description>
+    </key>
+
+    <key name="file-search-depth" type="i">
+      <default>3</default>
+      <range min="1" max="5"/>
+      <summary>File search depth</summary>
+      <description>How many folder levels below each search root are scanned.</description>
+    </key>
+
+    <key name="no-overview-at-startup" type="b">
+      <default>false</default>
+      <summary>No overview at start-up</summary>
+      <description>Hide the Activities overview once the Shell session finishes starting.</description>
+    </key>
+  </schema>
+</schemalist>
