@@ -1,6 +1,6 @@
 # Just Search
 
-<img src="icon.svg" alt="Just Search icon" width="96" align="right">
+<img src="images/icon.svg" alt="Just Search icon" width="96" align="right">
 
 ![GNOME Shell: 45–51](https://img.shields.io/badge/GNOME%20Shell-45--51-blue)
 ![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-green)
@@ -31,8 +31,9 @@ applications, files, arithmetic, and the web. Default shortcut: `<Super>f`.
 
 | File | Purpose | Status |
 | --- | --- | --- |
-| `icon.svg` | Source icon (128×128 viewBox) | committed |
-| `icon.png` | 128×128 PNG export used by extensions.gnome.org | committed |
+| `images/icon.svg` | Source icon (128×128 viewBox) | committed |
+| `images/icon.png` | PNG source for the icon | committed |
+| `icon.png` | Root copy used by extensions.gnome.org | committed |
 
 ## Requirements
 
@@ -48,8 +49,8 @@ cd /path/to/just-search
 
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/just-search@npx.my.id"
 mkdir -p "$EXT_DIR"
-cp metadata.json extension.js main.js calculator.js engines.js prefs.js \
-   stylesheet.css icon.png icon.svg VERSION "$EXT_DIR/"
+cp metadata.json extension.js main.js dialog.js search.js calculator.js \
+   engines.js prefs.js stylesheet.css icon.png VERSION "$EXT_DIR/"
 cp -r schemas "$EXT_DIR/"
 
 # Required: compile the GSettings schema
@@ -71,6 +72,8 @@ during installation.
 ```bash
 gnome-extensions pack \
   --extra-source=main.js \
+  --extra-source=dialog.js \
+  --extra-source=search.js \
   --extra-source=calculator.js \
   --extra-source=engines.js \
   --extra-source=icon.png \
@@ -121,10 +124,12 @@ gnome-extensions prefs just-search@npx.my.id
 
 ## How it works
 
-- `extension.js` reads `VERSION` and imports `main.js`, `calculator.js`, and
-  `engines.js` with a version query to bypass the Shell's ESM module cache.
-- `main.js` owns the dialog, keybinding, configurable input debounce (default
-  90 ms), and search.
+- `extension.js` reads `VERSION` and imports `main.js`, `dialog.js`,
+  `search.js`, `calculator.js`, and `engines.js` with a version query to bypass
+  the Shell's ESM module cache.
+- `main.js` owns the extension lifecycle and keybinding; `dialog.js` owns the
+  dialog UI and key handling; `search.js` owns search sources, caches, and the
+  90 ms input debounce wiring.
 - File search waits 260 ms and at least 2 characters, then runs incrementally
   via `GLib.idle_add` (batches of 200, configurable depth, default 3) to avoid
   blocking Shell.
@@ -138,13 +143,15 @@ gnome-extensions prefs just-search@npx.my.id
 .
 ├── .github/         # CI workflow
 ├── extension.js     # loader + module cache-busting
-├── main.js          # dialog, keybinding, search, result rendering
+├── main.js          # extension lifecycle + keybinding
+├── dialog.js        # dialog UI, key handling, result rendering
+├── search.js        # search sources, caches, file scanning
 ├── calculator.js    # arithmetic evaluator
 ├── engines.js       # shared web engine URLs and names
 ├── prefs.js         # Adwaita preferences panel
 ├── stylesheet.css   # light/dark theme styles
-├── icon.svg         # source icon
-├── icon.png         # 128×128 PNG icon
+├── images/          # icon sources
+├── icon.png         # root copy used by extensions.gnome.org
 ├── metadata.json    # UUID, Shell versions, settings schema
 ├── VERSION          # module cache-bust counter
 ├── schemas/         # GSettings schema
@@ -163,8 +170,9 @@ JavaScript syntax checks and the calculator tests. Run the tests locally with:
 node --test tests/calculator.test.mjs
 ```
 
-GNOME Shell caches ESM modules. After changing `main.js`, `calculator.js`, or
-`engines.js`, bump the number in `VERSION`, then run:
+GNOME Shell caches ESM modules. After changing `main.js`, `dialog.js`,
+`search.js`, `calculator.js`, or `engines.js`, bump the number in `VERSION`,
+then run:
 
 ```bash
 gnome-extensions disable just-search@npx.my.id

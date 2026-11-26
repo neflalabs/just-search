@@ -29,11 +29,14 @@ export default class JustSearchLoader extends Extension {
                 import(`./main.js?v=${query}`),
                 import(`./calculator.js?v=${query}`),
                 import(`./engines.js?v=${query}`),
-            ]).then(([module, calculator, engines]) => {
+                import(`./dialog.js?v=${query}`),
+                import(`./search.js?v=${query}`),
+            ]).then(([module, calculator, engines, dialog, search]) => {
                 if (!this._enabled)
                     return;
                 this._impl = new module.default(
-                    this.metadata, calculator.evaluate, engines.WEB_ENGINES);
+                    this.metadata, calculator.evaluate, engines.WEB_ENGINES,
+                    dialog.default, search.default);
                 this._impl.enable();
             }).catch(error => {
                 console.error(`${this.uuid}: ${error.message}`);

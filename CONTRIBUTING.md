@@ -10,8 +10,8 @@ review.
    ```bash
    EXT_DIR="$HOME/.local/share/gnome-shell/extensions/just-search@npx.my.id"
    mkdir -p "$EXT_DIR"
-   cp metadata.json extension.js main.js calculator.js engines.js prefs.js \
-      stylesheet.css icon.png icon.svg VERSION "$EXT_DIR/"
+   cp metadata.json extension.js main.js dialog.js search.js calculator.js \
+      engines.js prefs.js stylesheet.css icon.png VERSION "$EXT_DIR/"
    cp -r schemas "$EXT_DIR/"
    glib-compile-schemas "$EXT_DIR/schemas"
    ```
@@ -28,11 +28,14 @@ review.
 ## Code layout
 
 - `extension.js` — loader and ESM cache-busting.
-- `main.js` — dialog, keybinding, search, and result rendering.
+- `main.js` — extension lifecycle and keybinding.
+- `dialog.js` — dialog UI, key handling, and result rendering.
+- `search.js` — search sources, caches, and file scanning.
 - `calculator.js` — arithmetic parser; no `eval`.
 - `engines.js` — shared web engine table used by the dialog and preferences.
 - `prefs.js` — Adwaita preferences window.
 - `stylesheet.css` — light and dark theme classes.
+- `images/` — icon sources; `icon.png` at the root is the EGO copy.
 
 Keep new user-facing strings inside `_()` so they can be translated.
 
@@ -48,8 +51,9 @@ the extension in GNOME Shell.
 
 ## Version bump
 
-GNOME Shell caches ESM modules by URL. After changing `main.js`,
-`calculator.js`, or `engines.js`, bump `VERSION` and reload the extension.
+GNOME Shell caches ESM modules by URL. After changing `main.js`, `dialog.js`,
+`search.js`, `calculator.js`, or `engines.js`, bump `VERSION` and reload the
+extension.
 Do not bump it for `prefs.js`-only changes.
 
 ## Pull request checklist
