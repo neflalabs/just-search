@@ -117,7 +117,7 @@ export default class JustSearchDialog {
 
         const footer = new St.BoxLayout({style_class: 'just-search-footer'});
         footer.add_child(new St.Label({
-            text: _('↑↓ navigate   ↵ open   ctrl+1…9 quick   esc close'),
+            text: _('↑↓ navigate   ↵ open   ctrl+↵ more   ctrl+1…9 quick   esc close'),
             style_class: 'just-search-hint',
         }));
         this._panel.add_child(footer);
@@ -185,6 +185,11 @@ export default class JustSearchDialog {
             if (index >= 0) {
                 this._selected = index;
                 this._activateSelected();
+                return Clutter.EVENT_STOP;
+            }
+
+            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter) {
+                this._activateSelected(true);
                 return Clutter.EVENT_STOP;
             }
         }
@@ -280,7 +285,12 @@ export default class JustSearchDialog {
         if (!this._query) {
             if (this._settings.get_boolean('show-suggestions')) {
                 this._sections.apps = this._search.suggestedApps();
-                this._sections.files = this._search.recentFiles();
+                this._search.recentFiles(recent => {
+                    if (this._query)
+                        return;
+                    this._sections.files = recent;
+                    this._render();
+                });
             }
             this._render();
             return;
@@ -288,6 +298,16 @@ export default class JustSearchDialog {
 
         const query = this._query;
         const lower = query.toLowerCase();
+
+        // "!g term" (or any known engine alias) narrows to one web search.
+        const bang = this._parseBang(query);
+        if (bang) {
+            const web = this._search.makeWebResult(bang.term, bang.engine);
+            if (web)
+                this._sections.web = [web];
+            this._render();
+            return;
+        }
 
         this._sections.settings = this._search.searchSettings(lower);
         this._sections.apps = this._search.searchApps(lower);
@@ -320,6 +340,21 @@ export default class JustSearchDialog {
         }
     }
 
+    _parseBang(text) {
+        const match = /^!(\w+)\s+(\S.*)$/s.exec(text);
+        if (!match)
+            return null;
+
+        const engines = {
+            g: 'google', google: 'google',
+            d: 'duckduckgo', ddg: 'duckduckgo', duckduckgo: 'duckduckgo',
+            b: 'bing', bing: 'bing',
+            br: 'brave', brave: 'brave',
+        };
+        const engine = engines[match[1].toLowerCase()];
+        return engine ? {engine, term: match[2].trim()} : null;
+    }
+
     _render() {
         for (const row of this._rows)
             this._rowPool.push(row);
@@ -334,9 +369,9 @@ export default class JustSearchDialog {
         }
 
         const sections = [
-            ['settings', _('Settings')],
             ['apps', _('Applications')],
             ['files', _('Files')],
+            ['settings', _('Settings')],
             ['calc', _('Calculator')],
             ['web', _('Web')],
         ];
@@ -435,7 +470,7 @@ export default class JustSearchDialog {
     _bindRow(row, item, index) {
         row._index = index;
         row._icon.set_gicon(item.icon);
-        row._title.set_text(item.title);
+        row._title.clutter_text.set_markup(this._titleMarkup(item.title));
         if (item.subtitle) {
             row._subtitle.set_text(item.subtitle);
             row._subtitle.show();
@@ -443,6 +478,19 @@ export default class JustSearchDialog {
             row._subtitle.set_text('');
             row._subtitle.hide();
         }
+    }
+
+    _titleMarkup(title) {
+        const query = this._query.toLowerCase();
+        const index = query.length >= 2 ? title.toLowerCase().indexOf(query) : -1;
+        const escape = text => GLib.markup_escape_text(text, -1);
+
+        if (index < 0)
+            return escape(title);
+
+        return escape(title.slice(0, index)) +
+            `<b>${escape(title.slice(index, index + query.length))}</b>` +
+            escape(title.slice(index + query.length));
     }
 
     _updateSelection() {
@@ -456,7 +504,8 @@ export default class JustSearchDialog {
             }
         });
         if (activeRow && this._scroll) {
-            const adjustment = this._scroll.get_vscroll_bar()?.get_adjustment();
+            // St.ScrollView lost get_vscroll_bar()/vscroll in newer Shells.
+            const adjustment = this._scroll.get_vadjustment?.();
             if (adjustment) {
                 const [, y] = activeRow.get_transformed_position();
                 const [, scrollY] = this._scroll.get_transformed_position();
@@ -480,12 +529,15 @@ export default class JustSearchDialog {
         this._updateSelection();
     }
 
-    _activateSelected() {
+    _activateSelected(alternate = false) {
         const item = this._results[this._selected];
         if (!item)
             return;
 
         this.close();
-        item.activate();
+        if (alternate && item.altActivate)
+            item.altActivate();
+        else if (item.activate)
+            item.activate();
     }
 }

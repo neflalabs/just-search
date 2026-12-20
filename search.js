@@ -1,7 +1,6 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
-import St from 'gi://St';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -21,6 +20,36 @@ const EXCLUDED_DIRS = new Set([
     '.venv',
 ]);
 const EXCLUDED_DIR_LIST = [...EXCLUDED_DIRS];
+
+// gnome-control-center panel ids. Network/Bluetooth live in NM schemas, not
+// org.gnome.*, so panels are matched directly instead of via schema keys.
+const CONTROL_CENTER_PANELS = [
+    ['applications', 'Applications'],
+    ['background', 'Background'],
+    ['bluetooth', 'Bluetooth'],
+    ['color', 'Color'],
+    ['datetime', 'Date & Time'],
+    ['display', 'Display'],
+    ['keyboard', 'Keyboard'],
+    ['mouse', 'Mouse & Touchpad'],
+    ['multitasking', 'Multitasking'],
+    ['network', 'Network'],
+    ['notifications', 'Notifications'],
+    ['online-accounts', 'Online Accounts'],
+    ['power', 'Power'],
+    ['printers', 'Printers'],
+    ['privacy', 'Privacy'],
+    ['region', 'Region & Language'],
+    ['search', 'Search'],
+    ['sharing', 'Sharing'],
+    ['sound', 'Sound'],
+    ['universal-access', 'Accessibility'],
+    ['users', 'Users'],
+    ['wacom', 'Wacom Tablet'],
+    ['wellbeing', 'Wellbeing'],
+    ['wifi', 'Wi-Fi'],
+    ['wwan', 'Mobile Network'],
+];
 
 const USER_DIRS = [
     GLib.UserDirectory.DIRECTORY_DESKTOP,
@@ -58,9 +87,18 @@ export default class SearchService {
         this._fileSearchCleanup = null;
         this._appCache = null;
         this._recentCache = null;
+        this._settingsEntries = null;
         this._appMonitorId = Gio.AppInfoMonitor.get().connect('changed', () => {
             this._appCache = null;
         });
+
+        // Enumerating schemas is only paid once; do it off the typing path.
+        if (this._settings.get_boolean('enable-settings')) {
+            GLib.idle_add(GLib.PRIORITY_LOW_IDLE, () => {
+                this._getSettingsEntries();
+                return GLib.SOURCE_REMOVE;
+            });
+        }
     }
 
     scheduleFileSearch(query, callback) {
@@ -97,6 +135,12 @@ export default class SearchService {
         }
     }
 
+    _reveal(file) {
+        const parent = file.get_parent();
+        if (parent)
+            this._launchUri(parent.get_uri());
+    }
+
     suggestedApps() {
         if (!this._settings.get_boolean('enable-apps'))
             return [];
@@ -124,9 +168,11 @@ export default class SearchService {
         return results;
     }
 
-    recentFiles() {
-        if (!this._settings.get_boolean('enable-files'))
-            return [];
+    recentFiles(callback) {
+        if (!this._settings.get_boolean('enable-files')) {
+            callback([]);
+            return;
+        }
 
         const limit = this._settings.get_int('max-results');
         const path = GLib.build_filenamev([
@@ -134,48 +180,63 @@ export default class SearchService {
         ]);
         const file = Gio.File.new_for_path(path);
 
-        let mtime = 0;
-        try {
-            const info = file.query_info(
-                'time::modified', Gio.FileQueryInfoFlags.NONE, null);
-            mtime = info.get_attribute_uint64('time::modified');
-        } catch (error) {
-            return [];
-        }
+        file.query_info_async(
+            'time::modified',
+            Gio.FileQueryInfoFlags.NONE,
+            GLib.PRIORITY_DEFAULT,
+            null,
+            (src, res) => {
+                let mtime = 0;
+                try {
+                    const info = src.query_info_finish(res);
+                    mtime = info.get_attribute_uint64('time::modified');
+                } catch (error) {
+                    callback([]);
+                    return;
+                }
 
-        let items = this._recentCache?.mtime === mtime
-            ? this._recentCache.items
-            : null;
+                if (this._recentCache?.mtime === mtime) {
+                    callback(this._formatRecentFiles(this._recentCache.items, limit));
+                    return;
+                }
 
-        if (!items) {
-            let text;
-            try {
-                const [ok, contents] = file.load_contents(null);
-                if (!ok)
-                    return [];
-                text = new TextDecoder().decode(contents);
-            } catch (error) {
-                return [];
-            }
+                file.load_contents_async(null, (fileSrc, fileRes) => {
+                    let text;
+                    try {
+                        const [ok, contents] = fileSrc.load_contents_finish(fileRes);
+                        if (!ok) {
+                            callback([]);
+                            return;
+                        }
+                        text = new TextDecoder().decode(contents);
+                    } catch (error) {
+                        callback([]);
+                        return;
+                    }
 
-            items = [];
-            const pattern = /<bookmark\b([^>]*)>/g;
-            let match;
-            while ((match = pattern.exec(text)) !== null) {
-                const attrs = match[1];
-                const href = attrs.match(/\bhref="([^"]+)"/)?.[1];
-                if (!href || !href.startsWith('file://'))
-                    continue;
-                items.push({
-                    href,
-                    visited: attrs.match(/\bvisited="([^"]+)"/)?.[1] || '',
+                    const items = [];
+                    const pattern = /<bookmark\b([^>]*)>/g;
+                    let match;
+                    while ((match = pattern.exec(text)) !== null) {
+                        const attrs = match[1];
+                        const href = attrs.match(/\bhref="([^"]+)"/)?.[1];
+                        if (!href || !href.startsWith('file://'))
+                            continue;
+                        items.push({
+                            href,
+                            visited: attrs.match(/\bvisited="([^"]+)"/)?.[1] || '',
+                        });
+                    }
+
+                    items.sort((a, b) => b.visited.localeCompare(a.visited));
+                    this._recentCache = {mtime, items};
+                    callback(this._formatRecentFiles(items, limit));
                 });
             }
+        );
+    }
 
-            items.sort((a, b) => b.visited.localeCompare(a.visited));
-            this._recentCache = {mtime, items};
-        }
-
+    _formatRecentFiles(items, limit) {
         const results = [];
         for (const item of items) {
             if (results.length >= limit)
@@ -207,12 +268,12 @@ export default class SearchService {
                     subtitle: file.get_path() || uri,
                     icon,
                     activate: () => this._launchUri(uri),
+                    altActivate: () => this._reveal(file),
                 });
             } catch (error) {
                 // Stale recently-used entry; skip it.
             }
         }
-
         return results;
     }
 
@@ -308,6 +369,21 @@ export default class SearchService {
                 name: 'application-x-executable-symbolic',
             }),
             activate: () => {
+                try {
+                    // Focus an existing window instead of starting a second copy.
+                    const shellApp = app.get_id()
+                        ? Shell.AppSystem.get_default().lookup_app(app.get_id())
+                        : null;
+                    const windows = shellApp?.get_windows() ?? [];
+                    if (windows.length > 0)
+                        Main.activateWindow(windows[0]);
+                    else
+                        app.launch([], null);
+                } catch (error) {
+                    console.error(`${this.constructor.name}: ${error.message}`);
+                }
+            },
+            altActivate: () => {
                 try {
                     app.launch([], null);
                 } catch (error) {
@@ -450,6 +526,7 @@ export default class SearchService {
                         subtitle: childPath,
                         icon,
                         activate: () => this._launchUri(child.get_uri()),
+                        altActivate: () => this._reveal(child),
                     });
 
                     if (found.length >= limit) {
@@ -475,23 +552,16 @@ export default class SearchService {
 
         return {
             title: value,
-            subtitle: _('Result · click to copy'),
+            subtitle: _('Result'),
             icon: new Gio.ThemedIcon({name: 'accessories-calculator-symbolic'}),
-            activate: () => {
-                try {
-                    St.Clipboard.get_default().set_text(
-                        St.ClipboardType.CLIPBOARD, value);
-                    Main.notify(_('Copied to clipboard'), value);
-                } catch (error) {
-                    console.error(`${this.constructor.name}: ${error.message}`);
-                }
-            },
         };
     }
 
     searchSettings(query) {
         if (!this._settings.get_boolean('enable-settings'))
             return [];
+
+        const results = [];
 
         const terms = [
             _('Just Search Settings').toLowerCase(),
@@ -502,23 +572,94 @@ export default class SearchService {
             'prefs',
         ];
 
-        if (query.length < 2 || !terms.some(term => term.includes(query)))
-            return [];
+        if (query.length >= 2 && terms.some(term => term.includes(query))) {
+            results.push({
+                title: _('Just Search Settings'),
+                subtitle: _('Open extension preferences'),
+                icon: new Gio.ThemedIcon({name: 'emblem-system-symbolic'}),
+                activate: () => this._openPreferences(),
+            });
+        }
 
-        return [{
-            title: _('Just Search Settings'),
-            subtitle: _('Open extension preferences'),
-            icon: new Gio.ThemedIcon({name: 'emblem-system-symbolic'}),
-            activate: () => this._openPreferences(),
-        }];
+        if (query.length >= 3) {
+            // Keep this section short; it matches broad schema/key summaries.
+            const limit = Math.min(3, this._settings.get_int('max-results'));
+            const icon = new Gio.ThemedIcon({name: 'preferences-system-symbolic'});
+            let added = 0;
+            for (const entry of this._getSettingsEntries()) {
+                if (!entry.haystack.includes(query))
+                    continue;
+
+                results.push({
+                    title: entry.label,
+                    subtitle: entry.panel ? 'gnome-control-center' : entry.id,
+                    icon,
+                    activate: () => this._openControlCenter(entry.panel),
+                });
+
+                if (++added >= limit)
+                    break;
+            }
+        }
+
+        return results;
     }
 
-    makeWebResult(query) {
+    _openControlCenter(panel = null) {
+        try {
+            const command = panel
+                ? `gnome-control-center ${panel}`
+                : 'gnome-control-center';
+            GLib.spawn_command_line_async(command);
+        } catch (error) {
+            console.error(`${this.constructor.name}: ${error.message}`);
+        }
+    }
+
+    _getSettingsEntries() {
+        if (this._settingsEntries)
+            return this._settingsEntries;
+
+        const entries = CONTROL_CENTER_PANELS.map(([panel, label]) => ({
+            id: `gnome-control-center ${panel}`,
+            label,
+            haystack: `${label} ${panel}`.toLowerCase(),
+            panel,
+        }));
+
+        try {
+            const source = Gio.SettingsSchemaSource.get_default();
+            // list_schemas() returns two string arrays (non-relocatable, relocatable).
+            for (const id of source.list_schemas(true).flat()) {
+                if (!id.startsWith('org.gnome.'))
+                    continue;
+
+                const schema = source.lookup(id, true);
+                if (!schema || !schema.get_path())
+                    continue;
+
+                const label = id.replace(/^org\.gnome\./, '').replace(/[.-]/g, ' ');
+                const keys = schema.list_keys()
+                    .map(key => schema.get_key(key).get_summary() || '')
+                    .join(' ')
+                    .toLowerCase();
+
+                entries.push({id, label, haystack: `${label} ${keys}`, panel: null});
+            }
+        } catch (error) {
+            console.error(`${this.constructor.name}: ${error.message}`);
+        }
+
+        this._settingsEntries = entries;
+        return entries;
+    }
+
+    makeWebResult(query, engineOverride = null) {
         if (!this._settings.get_boolean('enable-web'))
             return null;
 
         const engines = this._webEngines;
-        const engine = this._settings.get_string('web-engine');
+        const engine = engineOverride || this._settings.get_string('web-engine');
         const template = engines[engine] || engines.duckduckgo;
         const url = template.replace('%s', encodeURIComponent(query));
 

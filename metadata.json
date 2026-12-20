@@ -1,6 +1,6 @@
 {
   "name": "Just Search",
-  "description": "Search applications, files, calculations and the web. Calculator results can be copied to the clipboard.",
+  "description": "GNOME Shell extension for searching apps, files, calculations, and the web from one Spotlight-style dialog.",
   "url": "https://github.com/neflalabs/just-search",
   "uuid": "just-search@npx.my.id",
   "shell-version": [

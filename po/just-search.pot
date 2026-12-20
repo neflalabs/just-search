@@ -22,7 +22,7 @@ msgid "Search apps, files, web, math…"
 msgstr ""
 
 #: dialog.js:120
-msgid "↑↓ navigate   ↵ open   ctrl+1…9 quick   esc close"
+msgid "↑↓ navigate   ↵ open   ctrl+↵ more   ctrl+1…9 quick   esc close"
 msgstr ""
 
 #: dialog.js:337 search.js:498
@@ -58,11 +58,7 @@ msgid "Application"
 msgstr ""
 
 #: search.js:478
-msgid "Result · click to copy"
-msgstr ""
-
-#: search.js:484
-msgid "Copied to clipboard"
+msgid "Result"
 msgstr ""
 
 #: search.js:497 search.js:509

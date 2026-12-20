@@ -15,14 +15,19 @@ applications, files, arithmetic, and the web. Default shortcut: `<Super>f`.
 ## Features
 
 - Search installed applications by name, description, executable, and keywords.
+- Opening a running app focuses its existing window; `Ctrl+Enter` starts a new
+  instance instead.
 - Search files in Home (top level) plus `Desktop`, `Documents`, `Downloads`,
   `Music`, `Pictures`, and `Videos`, or in custom folders from preferences.
+  `Ctrl+Enter` opens the containing folder.
+- Search GNOME settings schemas and keys; results open GNOME Settings.
 - Safe calculator without `eval`: `+ - * / % ^ ( )`, decimals, unary signs, and
   a trailing `=`. Examples: `(12+8)*3`, `2^3^2`, `-2^2`, `2+2=`.
 - Web results open the default browser with DuckDuckGo / Google / Bing / Brave.
+  Bangs narrow to one engine: `!g query`, `!d query`, `!b query`, `!br query`.
+- Matched text is highlighted in result titles.
 - An empty query shows the most-used applications and recently opened files.
-- Full keyboard navigation; click a row to activate, click a calculator result
-  to copy it to the clipboard.
+- Full keyboard navigation; click a row to activate it.
 - Themes: `Auto` (follow Shell), `Light`, or `Dark`.
 - Optional "no overview at start-up" behavior, following
   [fthx/no-overview](https://github.com/fthx/no-overview).
@@ -49,9 +54,9 @@ cd /path/to/just-search
 
 EXT_DIR="$HOME/.local/share/gnome-shell/extensions/just-search@npx.my.id"
 mkdir -p "$EXT_DIR"
-cp metadata.json extension.js main.js dialog.js search.js calculator.js \
-   engines.js prefs.js stylesheet.css icon.png VERSION "$EXT_DIR/"
-cp -r schemas "$EXT_DIR/"
+cp metadata.json extension.js dialog.js search.js calculator.js \
+   engines.js prefs.js stylesheet.css icon.png "$EXT_DIR/"
+cp -r schemas locale "$EXT_DIR/"
 
 # Required: compile the GSettings schema
 glib-compile-schemas "$EXT_DIR/schemas"
@@ -70,14 +75,14 @@ during installation.
 ### Build a `.zip` package
 
 ```bash
-gnome-extensions pack \
-  --extra-source=main.js \
+gnome-extensions pack --force \
   --extra-source=dialog.js \
   --extra-source=search.js \
   --extra-source=calculator.js \
   --extra-source=engines.js \
   --extra-source=icon.png \
-  --extra-source=VERSION \
+  --extra-source=images \
+  --podir=po \
   -o . .
 ```
 

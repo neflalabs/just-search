@@ -1,57 +1,65 @@
-/*
- * Small loader with cache-busting.
- *
- * GNOME Shell caches ESM modules by URL, so editing main.js alone would not be
- * picked up until the Shell restarts. The VERSION file is part of the import
- * URL: bump it, then disable/enable the extension to load the new code.
- */
-import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-export default class JustSearchLoader extends Extension {
-    enable() {
-        this._enabled = true;
+import {evaluate} from './calculator.js';
+import {WEB_ENGINES} from './engines.js';
+import JustSearchDialog from './dialog.js';
 
-        let version = '1';
-        try {
-            const [ok, data] = this.dir.get_child('VERSION').load_contents(null);
-            if (ok)
-                version = new TextDecoder().decode(data).trim() || '1';
-        } catch (error) {
-            console.error(`${this.uuid}: ${error.message}`);
+export default class JustSearchExtension extends Extension {
+    // Based on fthx/no-overview (GPL-3.0).
+    _syncNoOverview() {
+        if (this._settings.get_boolean('no-overview-at-startup')) {
+            if (!this._noOverviewId) {
+                this._noOverviewId = Main.layoutManager.connect(
+                    'startup-complete', () => Main.overview.hide());
+            }
+        } else {
+            this._disconnectNoOverview();
         }
+    }
 
-        const query = encodeURIComponent(version);
-        this._loadId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-            this._loadId = 0;
-            Promise.all([
-                import(`./main.js?v=${query}`),
-                import(`./calculator.js?v=${query}`),
-                import(`./engines.js?v=${query}`),
-                import(`./dialog.js?v=${query}`),
-                import(`./search.js?v=${query}`),
-            ]).then(([module, calculator, engines, dialog, search]) => {
-                if (!this._enabled)
-                    return;
-                this._impl = new module.default(
-                    this.metadata, calculator.evaluate, engines.WEB_ENGINES,
-                    dialog.default, search.default);
-                this._impl.enable();
-            }).catch(error => {
-                console.error(`${this.uuid}: ${error.message}`);
-            });
-            return GLib.SOURCE_REMOVE;
-        });
+    _disconnectNoOverview() {
+        if (this._noOverviewId) {
+            Main.layoutManager.disconnect(this._noOverviewId);
+            this._noOverviewId = 0;
+        }
+    }
+
+    enable() {
+        this._noOverviewId = 0;
+        this._noOverviewChangedId = 0;
+        this._settings = this.getSettings();
+        this._dialog = new JustSearchDialog(
+            this._settings,
+            () => this.openPreferences(),
+            evaluate,
+            WEB_ENGINES);
+
+        Main.wm.addKeybinding(
+            'shortcut',
+            this._settings,
+            Meta.KeyBindingFlags.NONE,
+            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
+            () => this._dialog.toggle()
+        );
+
+        this._noOverviewChangedId = this._settings.connect(
+            'changed::no-overview-at-startup', () => this._syncNoOverview());
+        this._syncNoOverview();
     }
 
     disable() {
-        this._enabled = false;
-        if (this._loadId) {
-            GLib.Source.remove(this._loadId);
-            this._loadId = 0;
+        Main.wm.removeKeybinding('shortcut');
+        if (this._noOverviewChangedId) {
+            this._settings.disconnect(this._noOverviewChangedId);
+            this._noOverviewChangedId = 0;
         }
-        this._impl?.disable();
-        this._impl = null;
+        this._disconnectNoOverview();
+        this._dialog?.destroy();
+        this._dialog = null;
+        this._settings = null;
     }
 }

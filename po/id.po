@@ -20,8 +20,8 @@ msgid "Search apps, files, web, math…"
 msgstr "Cari aplikasi, berkas, web, matematika…"
 
 #: dialog.js:120
-msgid "↑↓ navigate   ↵ open   ctrl+1…9 quick   esc close"
-msgstr "↑↓ navigasi   ↵ buka   ctrl+1…9 pintasan   esc tutup"
+msgid "↑↓ navigate   ↵ open   ctrl+↵ more   ctrl+1…9 quick   esc close"
+msgstr "↑↓ navigasi   ↵ buka   ctrl+↵ lainnya   ctrl+1…9 pintasan   esc tutup"
 
 #: dialog.js:337 search.js:498
 msgid "Settings"
@@ -56,12 +56,8 @@ msgid "Application"
 msgstr "Aplikasi"
 
 #: search.js:478
-msgid "Result · click to copy"
-msgstr "Hasil · klik untuk menyalin"
-
-#: search.js:484
-msgid "Copied to clipboard"
-msgstr "Disalin ke papan klip"
+msgid "Result"
+msgstr "Hasil"
 
 #: search.js:497 search.js:509
 msgid "Just Search Settings"
